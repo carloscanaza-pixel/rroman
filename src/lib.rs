@@ -33,6 +33,14 @@ pub fn to_roman(mut num: i32) -> Result<String, &'static str> {
 }
 
 pub fn from_roman(roman: &str) -> Result<i32, &'static str> {
+    if roman.is_empty() {
+        return Err("invalid Roman numeral");
+    }
+    for c in roman.chars() {
+        if !matches!(c, 'I' | 'V' | 'X' | 'L' | 'C' | 'D' | 'M') {
+            return Err("invalid Roman numeral");
+        }
+    }
     let char_values = |c| match c {
         'I' => 1,
         'V' => 5,
