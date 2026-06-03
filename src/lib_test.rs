@@ -128,3 +128,12 @@ fn test_from_roman_invalid() {
         );
     }
 }
+
+#[test]
+fn test_round_trip() {
+    for i in 1..=3999 {
+        let roman_str = to_roman(i).unwrap();
+        let back_int = from_roman(&roman_str).unwrap();
+        assert_eq!(back_int, i);
+    }
+}
