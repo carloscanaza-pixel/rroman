@@ -87,3 +87,25 @@ fn test_from_roman() {
         assert_eq!(from_roman(input), Ok(expected));
     }
 }
+
+#[test]
+fn test_from_roman_invalid() {
+    let invalid_inputs = [
+        ("empty string", ""),
+        ("invalid characters", "XVIA"),
+        ("lowercase input", "xiv"),
+        ("mixed case input", "Xiv"),
+        ("spaces inside", "X I V"),
+        ("spaces padding", " XIV "),
+    ];
+
+    for &(name, input) in &invalid_inputs {
+        assert_eq!(
+            from_roman(input),
+            Err("invalid Roman numeral"),
+            "[{}] Expected error for '{}'",
+            name,
+            input
+        );
+    }
+}
