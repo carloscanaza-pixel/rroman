@@ -2,6 +2,10 @@
 #[path = "lib_test.rs"]
 mod tests;
 
-pub fn to_roman(_num: i32) -> Result<String, &'static str> {
-    unimplemented!()
+pub fn to_roman(num: i32) -> Result<String, &'static str> {
+    if num == 1 {
+        Ok("I".to_string())
+    } else {
+        unimplemented!()
+    }
 }
