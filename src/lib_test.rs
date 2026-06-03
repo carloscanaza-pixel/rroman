@@ -104,6 +104,18 @@ fn test_from_roman_invalid() {
         ("illegal repetition V", "VV"),
         ("illegal repetition L", "LL"),
         ("illegal repetition D", "DD"),
+        ("subtractive I cannot precede L", "IL"),
+        ("subtractive I cannot precede C", "IC"),
+        ("subtractive I cannot precede D", "ID"),
+        ("subtractive I cannot precede M", "IM"),
+        ("subtractive X cannot precede D", "XD"),
+        ("subtractive X cannot precede M", "XM"),
+        ("subtractive V cannot precede X", "VX"),
+        ("subtractive L cannot precede C", "LC"),
+        ("subtractive D cannot precede M", "DM"),
+        ("out of order additive", "IVI"),
+        ("out of order prefix", "IXV"),
+        ("prefix repeated", "IIV"),
     ];
 
     for &(name, input) in &invalid_inputs {
