@@ -3,6 +3,10 @@
 mod tests;
 
 pub fn to_roman(mut num: i32) -> Result<String, &'static str> {
+    if num < 1 || num > 3999 {
+        return Err("number out of bounds: must be between 1 and 3999");
+    }
+
     let mappings = [
         (1000, "M"),
         (900, "CM"),
