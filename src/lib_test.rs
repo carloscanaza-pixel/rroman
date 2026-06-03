@@ -53,4 +53,6 @@ fn test_to_roman_out_of_bounds() {
 #[test]
 fn test_from_roman() {
     assert_eq!(from_roman("I"), Ok(1));
+    assert_eq!(from_roman("II"), Ok(2));
+    assert_eq!(from_roman("III"), Ok(3));
 }
