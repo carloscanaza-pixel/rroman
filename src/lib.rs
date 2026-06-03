@@ -36,9 +36,25 @@ pub fn from_roman(roman: &str) -> Result<i32, &'static str> {
     if roman.is_empty() {
         return Err("invalid Roman numeral");
     }
-    for c in roman.chars() {
+    let chars: Vec<char> = roman.chars().collect();
+    for &c in &chars {
         if !matches!(c, 'I' | 'V' | 'X' | 'L' | 'C' | 'D' | 'M') {
             return Err("invalid Roman numeral");
+        }
+    }
+    let mut consecutive = 1;
+    for i in 1..chars.len() {
+        if chars[i] == chars[i - 1] {
+            consecutive += 1;
+            let limit = match chars[i] {
+                'I' | 'X' | 'C' | 'M' => 3,
+                _ => 1,
+            };
+            if consecutive > limit {
+                return Err("invalid Roman numeral");
+            }
+        } else {
+            consecutive = 1;
         }
     }
     let char_values = |c| match c {
@@ -51,7 +67,6 @@ pub fn from_roman(roman: &str) -> Result<i32, &'static str> {
         'M' => 1000,
         _ => 0,
     };
-    let chars: Vec<char> = roman.chars().collect();
     let mut total = 0;
     for i in 0..chars.len() {
         let val = char_values(chars[i]);
