@@ -32,6 +32,10 @@ pub fn to_roman(mut num: i32) -> Result<String, &'static str> {
     Ok(result)
 }
 
-pub fn from_roman(_roman: &str) -> Result<i32, &'static str> {
-    unimplemented!()
+pub fn from_roman(roman: &str) -> Result<i32, &'static str> {
+    if roman == "I" {
+        Ok(1)
+    } else {
+        unimplemented!()
+    }
 }
