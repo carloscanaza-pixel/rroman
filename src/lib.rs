@@ -2,6 +2,18 @@
 #[path = "lib_test.rs"]
 mod tests;
 
+use regex::Regex;
+use std::sync::OnceLock;
+
+static ROMAN_REGEX: OnceLock<Regex> = OnceLock::new();
+
+fn is_valid_roman(roman: &str) -> bool {
+    let re = ROMAN_REGEX.get_or_init(|| {
+        Regex::new(r"^M{0,3}(CM|CD|D?C{0,3})(XC|XL|L?X{0,3})(IX|IV|V?I{0,3})$").unwrap()
+    });
+    re.is_match(roman)
+}
+
 pub fn to_roman(mut num: i32) -> Result<String, &'static str> {
     if num < 1 || num > 3999 {
         return Err("number out of bounds: must be between 1 and 3999");
@@ -33,132 +45,28 @@ pub fn to_roman(mut num: i32) -> Result<String, &'static str> {
 }
 
 pub fn from_roman(roman: &str) -> Result<i32, &'static str> {
-    if roman.is_empty() {
+    if roman.is_empty() || !is_valid_roman(roman) {
         return Err("invalid Roman numeral");
     }
-
-    let mut chars = roman.chars().peekable();
+    let char_values = |c| match c {
+        'I' => 1,
+        'V' => 5,
+        'X' => 10,
+        'L' => 50,
+        'C' => 100,
+        'D' => 500,
+        'M' => 1000,
+        _ => 0,
+    };
+    let chars: Vec<char> = roman.chars().collect();
     let mut total = 0;
-
-    // 1. Thousands: M{0,3}
-    let mut m_count = 0;
-    while chars.peek() == Some(&'M') {
-        m_count += 1;
-        if m_count > 3 {
-            return Err("invalid Roman numeral");
-        }
-        total += 1000;
-        chars.next();
-    }
-
-    // 2. Hundreds: CM | CD | D?C{0,3}
-    if chars.peek() == Some(&'C') {
-        chars.next();
-        if chars.peek() == Some(&'M') {
-            total += 900;
-            chars.next();
-        } else if chars.peek() == Some(&'D') {
-            total += 400;
-            chars.next();
+    for i in 0..chars.len() {
+        let val = char_values(chars[i]);
+        if i + 1 < chars.len() && val < char_values(chars[i + 1]) {
+            total -= val;
         } else {
-            total += 100;
-            let mut c_count = 1;
-            while chars.peek() == Some(&'C') {
-                c_count += 1;
-                if c_count > 3 {
-                    return Err("invalid Roman numeral");
-                }
-                total += 100;
-                chars.next();
-            }
-        }
-    } else if chars.peek() == Some(&'D') {
-        total += 500;
-        chars.next();
-        let mut c_count = 0;
-        while chars.peek() == Some(&'C') {
-            c_count += 1;
-            if c_count > 3 {
-                return Err("invalid Roman numeral");
-            }
-            total += 100;
-            chars.next();
+            total += val;
         }
     }
-
-    // 3. Tens: XC | XL | L?X{0,3}
-    if chars.peek() == Some(&'X') {
-        chars.next();
-        if chars.peek() == Some(&'C') {
-            total += 90;
-            chars.next();
-        } else if chars.peek() == Some(&'L') {
-            total += 40;
-            chars.next();
-        } else {
-            total += 10;
-            let mut x_count = 1;
-            while chars.peek() == Some(&'X') {
-                x_count += 1;
-                if x_count > 3 {
-                    return Err("invalid Roman numeral");
-                }
-                total += 10;
-                chars.next();
-            }
-        }
-    } else if chars.peek() == Some(&'L') {
-        total += 50;
-        chars.next();
-        let mut x_count = 0;
-        while chars.peek() == Some(&'X') {
-            x_count += 1;
-            if x_count > 3 {
-                return Err("invalid Roman numeral");
-            }
-            total += 10;
-            chars.next();
-        }
-    }
-
-    // 4. Ones: IX | IV | V?I{0,3}
-    if chars.peek() == Some(&'I') {
-        chars.next();
-        if chars.peek() == Some(&'X') {
-            total += 9;
-            chars.next();
-        } else if chars.peek() == Some(&'V') {
-            total += 4;
-            chars.next();
-        } else {
-            total += 1;
-            let mut i_count = 1;
-            while chars.peek() == Some(&'I') {
-                i_count += 1;
-                if i_count > 3 {
-                    return Err("invalid Roman numeral");
-                }
-                total += 1;
-                chars.next();
-            }
-        }
-    } else if chars.peek() == Some(&'V') {
-        total += 5;
-        chars.next();
-        let mut i_count = 0;
-        while chars.peek() == Some(&'I') {
-            i_count += 1;
-            if i_count > 3 {
-                return Err("invalid Roman numeral");
-            }
-            total += 1;
-            chars.next();
-        }
-    }
-
-    if chars.peek().is_some() {
-        return Err("invalid Roman numeral");
-    }
-
     Ok(total)
 }
