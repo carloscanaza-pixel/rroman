@@ -37,3 +37,15 @@ fn test_to_roman() {
         assert_eq!(to_roman(input), Ok(expected.to_string()));
     }
 }
+
+#[test]
+fn test_to_roman_out_of_bounds() {
+    let invalid_inputs = [-100, -1, 0, 4000, 5000, 10000];
+
+    for &input in &invalid_inputs {
+        assert_eq!(
+            to_roman(input),
+            Err("number out of bounds: must be between 1 and 3999")
+        );
+    }
+}
