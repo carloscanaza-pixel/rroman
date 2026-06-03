@@ -52,7 +52,38 @@ fn test_to_roman_out_of_bounds() {
 
 #[test]
 fn test_from_roman() {
-    assert_eq!(from_roman("I"), Ok(1));
-    assert_eq!(from_roman("II"), Ok(2));
-    assert_eq!(from_roman("III"), Ok(3));
+    let tests = [
+        ("I", 1),
+        ("II", 2),
+        ("III", 3),
+        ("IV", 4),
+        ("V", 5),
+        ("VI", 6),
+        ("IX", 9),
+        ("X", 10),
+        ("XIV", 14),
+        ("XV", 15),
+        ("XIX", 19),
+        ("XX", 20),
+        ("XXXIX", 39),
+        ("XL", 40),
+        ("XLIV", 44),
+        ("XLIX", 49),
+        ("L", 50),
+        ("XC", 90),
+        ("XCIX", 99),
+        ("C", 100),
+        ("CCC", 300),
+        ("CD", 400),
+        ("D", 500),
+        ("CM", 900),
+        ("M", 1000),
+        ("MCMLXXXIV", 1984),
+        ("MM", 2000),
+        ("MMMCMXCIX", 3999),
+    ];
+
+    for &(input, expected) in &tests {
+        assert_eq!(from_roman(input), Ok(expected));
+    }
 }
