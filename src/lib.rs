@@ -9,6 +9,10 @@ pub fn to_roman(num: i32) -> Result<String, &'static str> {
         Ok("II".to_string())
     } else if num == 3 {
         Ok("III".to_string())
+    } else if num == 4 {
+        Ok("IV".to_string())
+    } else if num == 5 {
+        Ok("V".to_string())
     } else {
         unimplemented!()
     }
