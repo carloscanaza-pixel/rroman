@@ -97,6 +97,13 @@ fn test_from_roman_invalid() {
         ("mixed case input", "Xiv"),
         ("spaces inside", "X I V"),
         ("spaces padding", " XIV "),
+        ("illegal repetition I", "IIII"),
+        ("illegal repetition X", "XXXX"),
+        ("illegal repetition C", "CCCC"),
+        ("illegal repetition M", "MMMM"),
+        ("illegal repetition V", "VV"),
+        ("illegal repetition L", "LL"),
+        ("illegal repetition D", "DD"),
     ];
 
     for &(name, input) in &invalid_inputs {
