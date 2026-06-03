@@ -33,9 +33,13 @@ pub fn to_roman(mut num: i32) -> Result<String, &'static str> {
 }
 
 pub fn from_roman(roman: &str) -> Result<i32, &'static str> {
-    if roman == "I" {
-        Ok(1)
-    } else {
-        unimplemented!()
+    let mut total = 0;
+    for c in roman.chars() {
+        if c == 'I' {
+            total += 1;
+        } else {
+            unimplemented!()
+        }
     }
+    Ok(total)
 }
