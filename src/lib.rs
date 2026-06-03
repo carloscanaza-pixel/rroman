@@ -2,18 +2,18 @@
 #[path = "lib_test.rs"]
 mod tests;
 
-pub fn to_roman(num: i32) -> Result<String, &'static str> {
-    if num == 1 {
-        Ok("I".to_string())
-    } else if num == 2 {
-        Ok("II".to_string())
-    } else if num == 3 {
-        Ok("III".to_string())
-    } else if num == 4 {
-        Ok("IV".to_string())
-    } else if num == 5 {
-        Ok("V".to_string())
-    } else {
-        unimplemented!()
+pub fn to_roman(mut num: i32) -> Result<String, &'static str> {
+    let mappings = [
+        (5, "V"),
+        (4, "IV"),
+        (1, "I"),
+    ];
+    let mut result = String::new();
+    for &(value, symbol) in &mappings {
+        while num >= value {
+            result.push_str(symbol);
+            num -= value;
+        }
     }
+    Ok(result)
 }
