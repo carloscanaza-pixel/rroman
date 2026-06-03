@@ -33,12 +33,24 @@ pub fn to_roman(mut num: i32) -> Result<String, &'static str> {
 }
 
 pub fn from_roman(roman: &str) -> Result<i32, &'static str> {
+    let char_values = |c| match c {
+        'I' => 1,
+        'V' => 5,
+        'X' => 10,
+        'L' => 50,
+        'C' => 100,
+        'D' => 500,
+        'M' => 1000,
+        _ => 0,
+    };
+    let chars: Vec<char> = roman.chars().collect();
     let mut total = 0;
-    for c in roman.chars() {
-        if c == 'I' {
-            total += 1;
+    for i in 0..chars.len() {
+        let val = char_values(chars[i]);
+        if i + 1 < chars.len() && val < char_values(chars[i + 1]) {
+            total -= val;
         } else {
-            unimplemented!()
+            total += val;
         }
     }
     Ok(total)
